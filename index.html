@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>EngageTrack — Classroom</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">EngageTrack</div>
+      <div class="brand-sub">student engagement & reporting</div>
+    </div>
+
+    <nav class="nav">
+      <button id="preRecordedBtn" class="pill">Pre-recorded classes</button>
+    </nav>
+
+    <div class="actions">
+      <button id="joinBtn" class="small-btn">Join</button>
+      <button id="teacherLoginBtn" class="small-btn">Teacher login</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="content">
+      <div class="video-card">
+        <div id="studentArea" class="video-placeholder">
+          <img id="processedFrame" alt="Processed frame" />
+          <div id="engagementLabel" class="engagement-label">Waiting for teacher to start class</div>
+        </div>
+
+        <div id="hostArea" class="host-area" style="display:none;">
+          <h2>Teacher dashboard — connected students</h2>
+          <div class="host-controls">
+            <button id="startClassBtn" class="small-btn primary">Start Class</button>
+            <button id="stopClassBtn" class="small-btn" disabled>Stop Class</button>
+            <button id="enableAudioBtn" class="small-btn">Enable Audio</button>
+          </div>
+          <div id="studentsList" class="students-list"></div>
+          <div class="peer-list-area">
+            <h4>Peers</h4>
+            <div id="peerList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="chat-card">
+        <div class="chat-header">Chat</div>
+        <div id="chatMessages" class="chat-messages">
+          <div class="msg system">Welcome</div>
+        </div>
+        <div class="chat-input">
+          <select id="chatTarget"><option value="all">Everyone</option></select>
+          <input id="chatInput" type="text" placeholder="Type a message..."/>
+          <button id="sendBtn">➤</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="mic-control">
+          <button id="micReadyBtn" class="small-btn">Allow Host To Control Mic</button>
+          <button id="monitorBtn" class="small-btn">Monitor Mic</button>
+        </div>
+
+        <button id="reportBtn" class="report-btn">Check student report</button>
+      </div>
+    </aside>
+  </main>
+
+  <video id="localVideo" autoplay playsinline style="display:none"></video>
+  <canvas id="captureCanvas" style="display:none"></canvas>
+
+  <!-- login modal -->
+  <div id="loginModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <h3>Teacher login</h3>
+      <input id="teacherPass" type="password" placeholder="password" />
+      <div class="modal-actions">
+        <button id="doLogin" class="small-btn primary">Login</button>
+        <button id="cancelLogin" class="small-btn">Cancel</button>
+      </div>
+      <div id="loginMsg" style="color:#f88;margin-top:8px"></div>
+    </div>
+  </div>
+
+  <!-- mic request modal -->
+  <div id="micRequestModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <h4>Teacher requested your mic</h4>
+      <p>The teacher requested you enable your microphone. Allow?</p>
+      <div class="modal-actions">
+        <button id="acceptMicRequest" class="small-btn primary">Allow</button>
+        <button id="declineMicRequest" class="small-btn">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- report modal -->
+  <div id="reportModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <h3 id="reportTitle">Report</h3>
+      <canvas id="reportChart" style="max-height:360px"></canvas>
+      <div class="modal-actions"><button id="closeReport" class="small-btn">Close</button></div>
+    </div>
+  </div>
+
+  <div id="remoteAudioContainer" style="display:block"></div>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
